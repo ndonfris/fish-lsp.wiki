@@ -1,2 +1,5 @@
 Welcome to the fish-lsp wiki!
-![fish-lsp -h](https://imgur.com/a/jxkaKup)
+
+<div align="center">
+<img src="https://imgur.com/a/jxkaKup" alt-text="fish-lsp -h" />
+</div>
