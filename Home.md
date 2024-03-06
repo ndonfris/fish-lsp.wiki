@@ -1,1 +1,4 @@
-![](https://imgur.com/gallery/jxkaKup)
+- [Client Filetypes](https://github.com/ndonfris/fish-lsp/wiki/Client-Filetypes)
+- [Current Features](https://github.com/ndonfris/fish-lsp/wiki/Current-Features,-and-Documentation)
+- [Development Notes](https://github.com/ndonfris/fish-lsp/wiki/Development-Notes)
+- [Todo/Future Features](https://github.com/ndonfris/fish-lsp/wiki/Todo-Future-Features)
