@@ -1,6 +1,6 @@
 ## Various notes
 
-- [fish-lsp]( ./src/server.ts ) is the main entry point for the language server.
+- [fish-lsp]( https://github.com/ndonfris/fish-lsp/src/server.ts ) is the main entry point for the language server.
 - [test-data]( ./test-data/ ) contains the test data for the language server. Here is
   the quickest way to get a grasp of major features.
 
@@ -31,7 +31,7 @@ also greatly simplify the process of detecting what the type of a node is. __If 
 
 </center>
 
-- [tree-sitter.ts]( ./src/utils/tree-sitter.ts ) contains the node flattening and searching utilities for the fish language.
+- [tree-sitter.ts]( ../master/src/utils/tree-sitter.ts ) contains the node flattening and searching utilities for the fish language.
 
 ## Debugging && Testing
 
