@@ -1,4 +1,5 @@
 ## [Pre-Built](https://github.com/ndonfris/fish-lsp-language-clients/) minimal language clients
+- [kickstart.nvim example](https://github.com/ndonfris/fish-lsp-language-clients/tree/kickstart)
 - [native neovim minimal example](https://github.com/ndonfris/fish-lsp-language-clients/tree/native-nvim)
 - [coc.nvim complete example](https://github.com/ndonfris/fish-lsp-language-clients/tree/coc_example)
 - [coc.nvim minimal example](https://github.com/ndonfris/fish-lsp-language-clients/tree/coc_minimal)
@@ -70,9 +71,14 @@ configuration:
 }
 ```
 > Notice: `fish-lsp start` vs `$fish_lsp_exe start`
+> The command 'fish-lsp' and the variable '$fish_lsp_exe' should
+> link to the executable file [out/cli.js](https://github.com/ndonfris/fish-lsp/src/cli.ts)
 
 Other things to try:
-- make sure tree-sitter-fish.wasm
+- make sure tree-sitter-fish.wasm is built
+   - can be done by using tree-sitter-cli to run (tree-sitter build-wasm /path/to/tree-sitter-fish/
+   - can be done by using the [scripts/build-fish-wasm.sh](https://github.com/ndonfris/fish-lsp/scripts/build-fish-wasm.sh) executable
+
 - make sure output is linked and decencies are installed
 ```bash
 cd ~/path/to/fish-lsp
