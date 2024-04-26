@@ -11,3 +11,4 @@
 ## Other Links
 - [home](https://github.com/ndonfris/fish-lsp)
 - [discussions](https://github.com/ndonfris/fish-lsp/discussions)
+- [external website](https://fish-lsp.dev)
