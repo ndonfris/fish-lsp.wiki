@@ -1,5 +1,11 @@
-![usage gif](https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExaWkwcDY5aTg1OGltbDV6cGh4cGU4a204cGd1aHd6MmNpMWRrZ2d1biZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/PdSL9U8GXwV8xECE8k/giphy.gif)
-> showing different hover documentation, goto definition, goto references and some other features.
+# DEMO of Current Features
+
+![usage gif](https://github.com/ndonfris/fish-lsp.dev/blob/master/public/fixed_video.gif?raw=true)
+
+> [!NOTE]
+> Checkout the [Roadmap](https://github.com/ndonfris/fish-lsp/docs/ROADMAP.md) for other information
+
+## Documentation about features
 
 [server.ts]( ./src/server.ts ) methods are bound as handlers to the client. Unchecked nested bullets are either: handlers which are currently __WIP__ or __features__ to further possibly extend a hanlder's functionality.
 
