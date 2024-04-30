@@ -29,16 +29,22 @@ feel free to submit a __PR__.
 
 ___
 
+
 ### In-depth configuration
-Example file-type configurations can be built by the following commands:
 
-```fish
-fish-lsp startup-configuration --lua
-# as lua object for native neovim configuration
-
-fish-lsp startup-configuration --json
-# for vim, coc.nvim, vscode, etc.
-```
+> [!WARNING]
+> DEPRECATED
+>
+> Example file-type configurations can be built by the following commands:
+>
+> ```fish
+> fish-lsp startup-configuration --lua
+> # as lua object for native neovim configuration
+>
+> fish-lsp startup-configuration --json
+> # for vim, coc.nvim, vscode, etc.
+> ```
+>
 > Note: this relies on the [InitalizationParams](https://github.com/ndonfris/fish-lsp/blob/dfcf864591e0624b424b4cf40495b1b3435ef9d7/src/cli.ts#L19)
 
 ___
