@@ -1,21 +1,42 @@
 ## [Pre-Built](https://github.com/ndonfris/fish-lsp-language-clients/) minimal language clients
+
 - [kickstart.nvim example](https://github.com/ndonfris/fish-lsp-language-clients/tree/kickstart)
 - [native neovim minimal example](https://github.com/ndonfris/fish-lsp-language-clients/tree/native-nvim)
 - [coc.nvim complete example](https://github.com/ndonfris/fish-lsp-language-clients/tree/coc_example)
 - [coc.nvim minimal example](https://github.com/ndonfris/fish-lsp-language-clients/tree/coc_minimal)
 
-
 These configurations are meant to be used as quick guides, to showcase how a language client can
 be implemented across various setups. In some installation cases, actual plugin's might need to be installed.
 
 ## New Language Clients
+
 Until clients have better installation support, the in general method to specify how a client connects to the server should follow these steps:
 
   1. Specify the __command__ for the server: `fish-lsp`
   1. Specify the __arguments__ for the server command: `start`
-  1. Specify the __filetype__ for the client to use the server: `fish` 
+  1. Specify the __filetype__ for the client to use the server: `fish`
 
-This usage is shown in each of the [pre-built language clients](https://github.com/ndonfris/fish-lsp-language-clients/)  examples. 
+This usage is shown in each of the [pre-built language clients](https://github.com/ndonfris/fish-lsp-language-clients/) examples. 
+
+> <details>
+> <summary> <b>HERE</b> is a simplified `coc-settings.json` configuration showcasing
+> how this concept is used.</summary>
+>
+> ```json
+> {
+>     "languageserver": {
+> 
+>         "fish-lsp": {
+>             "command": "fish-lsp",
+>             "arguments": "start",
+>             "filetypes": "fish"
+>         }
+>     }
+> 
+> }
+> ```
+>
+> </details>
 
 ## Testing Specific Client Workflow
 
@@ -90,7 +111,7 @@ If you can't get the default configuration to work on [README](https://github.co
 ```
 > Notice: `fish-lsp start` vs `$fish_lsp_exe start`
 > The command 'fish-lsp' and the variable '$fish_lsp_exe' should
-> link to the executable file [out/cli.js](https://github.com/ndonfris/fish-lsp/src/cli.ts)
+> link to the executable file [bin/fish-lsp](https://github.com/ndonfris/fish-lsp/bin/fish-lsp) or [out/cli.js](https://github.com/ndonfris/fish-lsp/src/cli.ts)
 
 Other things to try:
 - make sure tree-sitter-fish.wasm is built
