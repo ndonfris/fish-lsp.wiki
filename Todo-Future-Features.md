@@ -1,7 +1,0 @@
-- [ ] refactor duplicate implementations
-- [ ] setup configuration from `fish-lsp start --enable/--disable flag`
-- [ ] diagnostics
-- [ ] add snippets to completion.ts
-- [ ] disable logger for configuration options in logger.ts
-- [ ] add `fish_opt` && `argsparse` variable definitions:
-    - [ ] add build completion CodeAction
