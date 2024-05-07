@@ -1,6 +1,9 @@
 ## Various notes
 
-- [fish-lsp]( https://github.com/ndonfris/fish-lsp/src/server.ts ) is the main entry point for the language server.
+> [!WARNING]
+> Potentially out of date. Still probably useful.
+
+- [fish-lsp/src/server.ts]( https://github.com/ndonfris/fish-lsp/src/server.ts ) is the main entry point for the language server.
 - [test-data]( ./test-data/ ) contains the test data for the language server. Here is
   the quickest way to get a grasp of major features.
 
@@ -46,17 +49,18 @@ shell, to display the logs:
 - when testing specific files/implementation, writing tests inside the [./test-data/](https://github.com/ndonfris/fish-lsp/test-data/) directory are typically the most effective approach.
   - you can `console.log()` the [jest](https://github.com/jestjs/jest) test-suites, by calling the [helpers.ts](https://github.com/ndonfris/fish-lsp/test-data/helpers.ts) function:
 
-        ```typescript
-        import {setLogger} from './helpers'
+    ```typescript
+    import {setLogger} from './helpers'
 
-        setLogger()
-        describe("your feature to test", () => {
-            it('test1', async () => {
-                // ...test code...
-                console.log('test1') // logs to normal console instead of jest console
-            }
-        })
-        ```
+    setLogger()
+     
+    describe("your feature to test", () => {
+        it('test1', async () => {
+            // ...test code...
+            console.log('test1') // logs to normal console instead of jest console
+        }
+    })
+    ```
 
 ## fish shell snippets:
 
@@ -71,7 +75,15 @@ functions --handlers | string match -vr '^Event \w+' | string split -n '\n'
 ```
 
 ```fish
-# get all variables
+# show all variables
+set --show
+# show all variable names
+# set --names 
+```
+
+
+```fish
+# get all abbreviations
 abbr --show
 ```
 
