@@ -6,14 +6,27 @@
 
 
 These configurations are meant to be used as quick guides, to showcase how a language client can
-be implemented across various setups. In some cases, actual plugin's might need to be installed.
+be implemented across various setups. In some installation cases, actual plugin's might need to be installed.
+
+## New Language Clients
+Until clients have better installation support, the in general method to specify how a client connects to the server should follow these steps:
+
+  1. Specify the __command__ for the server: `fish-lsp`
+  1. Specify the __arguments__ for the server command: `start`
+  1. Specify the __filetype__ for the client to use the server: `fish` 
+
+This usage is shown in each of the [pre-built language clients](https://github.com/ndonfris/fish-lsp-language-clients/)  examples. 
+
+## Testing Specific Client Workflow
+
 Here is a workflow I use for testing my own configuration.
 1. 'coc_example' branch cloned to '~/.config/nvim-fish-lsp'
-2. '~/.config/fish/config.'
-```fish
-alias nvimfish='NVIM_APPNAME=nvim-fish-lsp nvim'
-alias nfl='nvimfish ~/.config/fish/config.fish'
-```
+2. append the following to '~/.config/fish/config.fish'
+  
+  ```fish
+  alias nvimfish='NVIM_APPNAME=nvim-fish-lsp nvim'
+  alias nfl='nvimfish ~/.config/fish/config.fish'
+  ```
 
 3. use nfl to open nvim with the 
 ```txt
@@ -30,7 +43,7 @@ feel free to submit a __PR__.
 ___
 
 
-### In-depth configuration
+<!--- ### In-depth configuration
 
 > [!WARNING]
 > DEPRECATED
@@ -46,19 +59,18 @@ ___
 > ```
 >
 > Note: this relies on the [InitalizationParams](https://github.com/ndonfris/fish-lsp/blob/dfcf864591e0624b424b4cf40495b1b3435ef9d7/src/cli.ts#L19)
-
 ___
+--->
 
 ## Further Help
 
-If you can't get the default configuration to work on [readme.md](https://github.com/ndonfris/fish-lsp/README.md), here is in depth json
-configuration: 
+If you can't get the default configuration to work on [README](https://github.com/ndonfris/fish-lsp/README.md), here is in depth json configuration: 
 
 ```json
 {
     "languageserver": {
         "fishlsp": {
-            "command": "$HOME/path/to/fish-lang-server/out/cli.js",
+            "command": "$HOME/path/to/fish-lang-server/bin/fish-lsp",
             "filetypes": ["fish"],
             "arguments": ["start"],
             "revealOutputChannelOn": "info",
