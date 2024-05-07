@@ -3,7 +3,7 @@
 - [Language Client Config's](https://github.com/ndonfris/fish-lsp/wiki/Client-Configurations)
 - [Current Features](https://github.com/ndonfris/fish-lsp/wiki/Current-Features,-and-Documentation)
 - [Debugging Installation](https://github.com/ndonfris/fish-lsp/wiki/Debugging-Installation)
-- [Demo.gif](https://github.com/ndonfris/fish-lsp/wiki/demo.gif)
+- [Demos](https://github.com/ndonfris/fish-lsp/wiki/demos)
 - [Development Notes](https://github.com/ndonfris/fish-lsp/wiki/Development-Notes)
 - [Sources](https://github.com/ndonfris/fish-lsp/wiki/Sources)
 
