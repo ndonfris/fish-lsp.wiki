@@ -6,7 +6,6 @@
 - [Demo.gif](https://github.com/ndonfris/fish-lsp/wiki/demo.gif)
 - [Development Notes](https://github.com/ndonfris/fish-lsp/wiki/Development-Notes)
 - [Sources](https://github.com/ndonfris/fish-lsp/wiki/Sources)
-- [Todo/Future Features](https://github.com/ndonfris/fish-lsp/wiki/Todo-Future-Features)
 
 ---
 
