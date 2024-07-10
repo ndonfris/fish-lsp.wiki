@@ -1,0 +1,1 @@
+:fish: [fish-lsp.dev](https://fish-lsp.dev) :fish: 
