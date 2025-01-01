@@ -1,5 +1,7 @@
 <!-- markdownlint-disable-file -->
 
+## Error Code Table
+
 | Error Code | Description                                                | Example                                                                  | Fix                                                                                     |
 | ---------- | ---------------------------------------------------------- | ---------------------------------------------------------                | --------------------------------------------------------------------------------------- |
 | 1001       | Missing closing token                                      | `echo "` <br> `echo '` <br/> `begin` <br/> `function foo` <br/> `echo (` | `echo "";` <br> `echo '';` <br/> `begin; end` <br/> `function foo; end` <br/> `echo ()` |
