@@ -5,6 +5,7 @@
 - [Debugging Installation](https://github.com/ndonfris/fish-lsp/wiki/Debugging-Installation)
 - [Demos](https://github.com/ndonfris/fish-lsp/wiki/demos)
 - [Development Notes](https://github.com/ndonfris/fish-lsp/wiki/Development-Notes)
+- [Diagnostic Error Codes](https://github.com/ndonfris/fish-lsp/wiki/Diagnostic-Error-Codes)
 - [Sources](https://github.com/ndonfris/fish-lsp/wiki/Sources)
 
 ---
