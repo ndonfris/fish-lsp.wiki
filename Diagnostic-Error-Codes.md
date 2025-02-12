@@ -2,18 +2,79 @@
 
 ## Error Code Table
 
-| Error Code | Description                                                | Example                                                                  | Fix                                                                                     |
-| ---------- | ---------------------------------------------------------- | ---------------------------------------------------------                | --------------------------------------------------------------------------------------- |
-| 1001       | Missing closing token                                      | `echo "` <br> `echo '` <br/> `begin` <br/> `function foo` <br/> `echo (` | `echo "";` <br> `echo '';` <br/> `begin; end` <br/> `function foo; end` <br/> `echo ()` |
-| 1002       | Extra closing token                                        | `function; end; end;` <br> `if; end; end;`                               | `function; end;` <br> `if; end;`                                                        |
-| 1003       | Invalid array index                                        | `$PATH[0]`                                                               | `$PATH[1]`                                                                              |
-| 1004       | Source filename does not exist                             | `source ./non-existent-file.fish`                                        | `source ./existing-file.fish`                                                           |
-| 2001       | Non-escaped expansion variable in single quote string      | `echo '$HOME'`                                                           | `echo "$HOME"`                                                                          |
-| 2002       | alias used, prefer using functions instead                 | `alias ls='ls -G'`                                                       | `function ls; ls -G $argv; end`                                                         |
-| 2003       | Universal scope set in non-interactive session             | `set -Ux persistent_var`                                                 | `set -gx persistent_var`                                                                |
-| 3001       | test command string check, should be wrapped as a string   | `test $str1 = $str2`                                                     | `test "$str1" = "$str2"`                                                                |
-| 3002       | Conditional command should include a silence option        | `if set some_var; end;`                                                  | `if set -q some_var; end;`                                                              |
-| 3003       | Variable definition should not include expansion character | `set $var $HOME`                                                         | `set var $HOME`                                                                         |
+| Error Code | Description                                                | Example                                                                                                         | Fix                                                                                     |
+| ---------- | ---------------------------------------------------------- | -----------------------------------------------------------------------------------------                       | --------------------------------------------------------------------------------------- |
+| 1001       | Missing closing token                                      | `echo "` <br> `echo '` <br/> `begin` <br/> `function foo` <br/> `echo (`                                        | `echo "";` <br> `echo '';` <br/> `begin; end` <br/> `function foo; end` <br/> `echo ()` |
+| 1002       | Extra closing token                                        | `function; end; end;` <br> `if; end; end;`                                                                      | `function; end;` <br> `if; end;`                                                        |
+| 1003       | Invalid array index                                        | `$PATH[0]`                                                                                                      | `$PATH[1]`                                                                              |
+| 1004       | Source filename does not exist                             | `source ./non-existent-file.fish`                                                                               | `source ./existing-file.fish`                                                           |
+| 2001       | Non-escaped expansion variable in single quote string      | `echo '$HOME'`                                                                                                  | `echo "$HOME"`                                                                          |
+| 2002       | alias used, prefer using functions instead                 | `alias ls='ls -G'`                                                                                              | `function ls; ls -G $argv; end`                                                         |
+| 2003       | Universal scope set in non-interactive session             | `set -Ux persistent_var`                                                                                        | `set -gx persistent_var`                                                                |
+| 3001       | test command string check, should be wrapped as a string   | `test $str1 = $str2`                                                                                            | `test "$str1" = "$str2"`                                                                |
+| 3002       | Conditional command should include a silence option        | `if set some_var; end;`                                                                                         | `if set -q some_var; end;`                                                              |
+| 4001       | Autoloaded function missing definition                     | in a autoloaded function at:<br/> __fish/functions/file.fish__<br/><hr/>`# empty`                                    | in a autoloaded function at:<br/> __fish/functions/file.fish__<br/><hr/>`function file; end;`|
+| 4002       | Autoloaded function does not match filename                | in a autoloaded function at:<br/> __fish/functions/file.fish__<br/><hr/>`function __file;end;`                       | in a autoloaded function at: __fish/functions/file.fish__<br/><hr/>`function file; end;`     |
+| 4003       | Function name using reserved keyword                       | `function continue`<br/>`end`                                                                                   | `function _continue`<br/>`end`                                                          |
+| 4004       | Unused local function                                      | in a autoloaded function at:<br/> __fish/functions/foo.fish__<br/><hr/>`function foo;end;`<br/> `function bar; end;` | in a autoloaded function at:<br/> __fish/functions/foo.fish__<br/> <hr/>`function foo`<br/>`    bar`<br/>`end`<br/>`function bar; end` |
+| 5001       | Argparse missing end of stdin                              | `argparse h/help`                                                                                               | `argparse h/help -- $argv`                                                              |
+
+## Using comments to disable diagnostics per file
+
+You can disable/enable diagnostics from the language server by adding comments to
+line(s)/line-ranges in your scripts.
+
+There are __4 different ways__ to change the diagnostics behavior's via comments:
+
+```fish
+# @fish-lsp-disable
+# @fish-lsp-disable-next-line
+# @fish-lsp-enable
+# @fish-lsp-enable-next-line
+```
+
+Without specifying which diagnostics to disable/enable, the comments will by default disable/enable all diagnostics until the end of the file, or next disable/enable directive.
+
+To specify disabling only specific diagnostics, you can add the error codes to the comments:
+
+```fish
+# @fish-lsp-enable 1001 1002 1003 1004 2001 2002 2003 3001 3002 4001 4002 4003 4004 5001 
+echo 'enables diagnostics even if they were previously disabled'
+
+# @fish-lsp-disable 1001 1002 1003 1004 2001 2002 2003 3001 3002 4001 4002 4003 4004 5001
+echo 'disables diagnostics even if they were previously enabled'
+```
+
+The following example shows how to use these comments in your fish scripts:
+
+```fish
+# @fish-lsp-enable
+echo 'enables all previously disabled diagnostics'
+
+# @fish-lsp-disable-next-line 2001 2002
+alias l='ls $PWD' # no warnings for alias usage or non-escaped expansion variables
+alias l='ls $PWD' # warnings 2001, 2002 will be shown
+
+## diagnostics can be disabled for a range of lines
+# @fish-lsp-disable 2002
+alias ls  'exa --color=always --icons -1'
+alias lsd 'exa --color=always --icons'
+alias lst 'exa --color=always --icons --tree'
+# @fish-lsp-enable 2002
+### only diagnostic 2002 will be disabled in the range of lines above,
+### other diagnostics wont be affected
+
+# @fish-lsp-disable
+echo 'all diagnostics will be disabled till EOF unless otherwise enabled'
+# @fish-lsp-enable-next-line 2002
+alias ls_problem 'exa --color=always --icons -1' # diagnostic 2002 will be enabled
+
+echo 'all diagnostics will be disabled again'
+```
+
+> [!NOTE]
+> The `fish-lsp` will provide __code-actions__, __quickfixes__ and __completions__ for using these comments in your fish scripts.
+
 
 ## Using the fish_lsp_diagnostic_disable_error_codes env variable
 
@@ -94,7 +155,10 @@ bind \ee edit_command_buffer_wrapper
 
 Since fish's `alias` command is [just a wrapper around function](https://fishshell.com/docs/current/cmds/alias.html) and it is recommended to use functions instead of aliases. Users who still prefer using aliases may want to disable diagnostic code __2002__.
 
-My personal preference for using aliases is as follows:
+> [!Warning]
+> Using [comment directives](#using-comments-to-disable-diagnostics-per-file) is likely a more flexible way to disable diagnostics.
+
+Depending on the situation, my personal preference for using aliases is as follows:
 
 1. Write an aliases file in `~/.config/fish/conf.d/aliases.fish`
 
