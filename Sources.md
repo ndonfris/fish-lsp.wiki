@@ -7,7 +7,7 @@
   - [__Tree-Sitter__](https://tree-sitter.github.io/tree-sitter/)
   - [__Tree-Sitter-Fish__](https://github.com/ram02z/tree-sitter-fish)
 
-- __Related/Similiar projects__
+- __Related/Similar projects__
   - [vscode-languageserver-node/testbed](https://github.com/microsoft/vscode-languageserver-node/tree/main/testbed)
   - [awk-language-server](https://github.com/Beaglefoot/awk-language-server/tree/master/server)
   - [bash-language-server](https://github.com/bash-lsp/bash-language-server/tree/main/server/src)
@@ -41,5 +41,5 @@
 - [Progress Notification](https://github.com/microsoft/vscode-extension-samples/tree/main/progress-sample)
 - [Semantic Tokens](https://github.com/microsoft/vscode-extension-samples/tree/main/semantic-tokens-sample)
 - [Quick Fix](https://github.com/microsoft/vscode-extension-samples/tree/main/task-provider-sample)
-- [Simpiler Quick Fix](https://github.com/microsoft/vscode-extension-samples/blob/main/lsp-user-input-sample/server/src/sampleServer.ts#L58)
+- [Simpler Quick Fix](https://github.com/microsoft/vscode-extension-samples/blob/main/lsp-user-input-sample/server/src/sampleServer.ts#L58)
 - [Simple Client](https://github.com/microsoft/vscode-extension-samples/blob/main/lsp-embedded-language-service/client/src/extension.ts)
