@@ -1,6 +1,7 @@
 ## Wiki
 
 - [Language Client Config's](https://github.com/ndonfris/fish-lsp/wiki/Client-Configurations)
+- [Abbreviations](https://github.com/ndonfris/fish-lsp/wiki/Abbreviations)
 - [Current Features](https://github.com/ndonfris/fish-lsp/wiki/Current-Features,-and-Documentation)
 - [Debugging Installation](https://github.com/ndonfris/fish-lsp/wiki/Debugging-Installation)
 - [Demos](https://github.com/ndonfris/fish-lsp/wiki/demos)
