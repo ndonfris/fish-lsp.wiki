@@ -7,6 +7,7 @@
 - [Demos](https://github.com/ndonfris/fish-lsp/wiki/demos)
 - [Development Notes](https://github.com/ndonfris/fish-lsp/wiki/Development-Notes)
 - [Diagnostic Error Codes](https://github.com/ndonfris/fish-lsp/wiki/Diagnostic-Error-Codes)
+- [How does it work?](https://github.com/ndonfris/fish-lsp/wiki/How-does-it-work%3F)
 - [Sources](https://github.com/ndonfris/fish-lsp/wiki/Sources)
 
 ---
