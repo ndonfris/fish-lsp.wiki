@@ -12,6 +12,7 @@
 | 2001       | Non-escaped expansion variable in single quote string      | `echo '$HOME'`                                                                                                  | `echo "$HOME"`                                                                          |
 | 2002       | alias used, prefer using functions instead                 | `alias ls='ls -G'`                                                                                              | `function ls; ls -G $argv; end`                                                         |
 | 2003       | Universal scope set in non-interactive session             | `set -Ux persistent_var`                                                                                        | `set -gx persistent_var`                                                                |
+| 2004       | External shell command used when equivalent fish builtin exists | `cat file.txt`                                                                                             | `command cat file.txt` or use the fish builtin equivalent                               |
 | 3001       | test command string check, should be wrapped as a string   | `test $str1 = $str2`                                                                                            | `test "$str1" = "$str2"`                                                                |
 | 3002       | Conditional command should include a silence option        | `if set some_var; end;`                                                                                         | `if set -q some_var; end;`                                                              |
 | 3003       | Dereference variable definition could be undefined         | `set $some_var value`                                                                                           | `if set -q some_var \|\| test -n "$some_var"; set $some_var value; end`                   |
@@ -22,9 +23,11 @@
 | 4005       | autoloaded completion missing command name                 | when a file like: <br/> __fish/completions/foo.fish__<br/><hr/>`complete -c nofoo -f`                           | when a file like: <br/> __fish/completions/foo.fish__<br/><hr/>`complete -c foo -f`     |
 | 4006       | duplicate function name in same scope                      | `function a; end;` <br/> `function a; end` <br/> `alias a="command a"`                                          | `function a; end;` <br/> `function b; end` <br/> `alias c="command a"` <br/>            |
 | 4007       | Autoloaded event hook function missing usage               | `function foo --on-event some_event; end;` <br/>                                                                | `function foo --on-event some_event; end;` <br/> `emit some_event` <br/>                |
+| 4008       | Autoloaded function requires a description                 | `function foo; end;`                                                                                            | `function foo -d "description"; end;`                                                   |
 | 5001       | Argparse missing end of stdin                              | `argparse h/help`                                                                                               | `argparse h/help -- $argv`                                                              |
 | 5555       | Unreachable code                                           | `echo "$status"; and return 0; or return 1;` <br/> `echo $status # unreachable`                                 | `echo "$status"` <br/> `echo $status # reachable`                                       |
 | 6001       | fish-lsp deprecated env variable                           | `set -gx fish_lsp_logfile`                                                                                      | `set -gx fish_lsp_log_file`                                                             |
+| 7001       | Unknown command                                            | `nonexistent_command`                                                                                           | Use a valid command or define the function                                              |
 | 8001       | fish-lsp invalid diagnostic code                           | `# @fish-lsp-disable 100111`                                                                                    | `# @fish-lsp-disable 1001`                                                              |
 | 9999       | use `fish --no-execute` to check for syntax errors         | **N/A**                                                                                                         | **N/A**                                                                                 |
 
@@ -48,10 +51,10 @@ Without specifying which diagnostics to disable/enable, the comments will by def
 To specify disabling only specific diagnostics, you can add the error codes to the comments:
 
 ```fish
-# @fish-lsp-enable 1001 1002 1003 1004 2001 2002 2003 3001 3002 4001 4002 4003 4004 5001 
+# @fish-lsp-enable 1001 1002 1003 1004 2001 2002 2003 2004 3001 3002 4001 4002 4003 4004 4008 5001 7001
 echo 'enables diagnostics even if they were previously disabled'
 
-# @fish-lsp-disable 1001 1002 1003 1004 2001 2002 2003 3001 3002 4001 4002 4003 4004 5001
+# @fish-lsp-disable 1001 1002 1003 1004 2001 2002 2003 2004 3001 3002 4001 4002 4003 4004 4008 5001 7001
 echo 'disables diagnostics even if they were previously enabled'
 ```
 
